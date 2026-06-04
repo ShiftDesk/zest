@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zest Training – Train Every Muscle Group</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --orange: #FF6A1A;
+      --green:  #9BD32B;
+      --bg:     #091627;
+      --bg2:    #0e2746;
+      --surface:#122643;
+      --text:   #ffffff;
+      --muted:  #9fb2cb;
+      --faint:  #647d9c;
+      --line:   rgba(255,255,255,0.09);
+      --radius: 20px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--orange); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: rgba(9,22,39,0.92);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { color: var(--muted); font-size: 15px; font-weight: 600; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 100px 20px 80px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(255,106,26,0.15) 0%, transparent 70%);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,106,26,0.12);
+      border: 1px solid rgba(255,106,26,0.3);
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(42px, 8vw, 80px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -1px;
+      margin-bottom: 24px;
+    }
+    .hero h1 span { color: var(--orange); font-style: italic; }
+    .hero p {
+      font-size: 20px;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 48px;
+      font-weight: 500;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--orange);
+      color: #0a1320;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      padding: 17px 38px;
+      border-radius: 100px;
+      text-transform: uppercase;
+      box-shadow: 0 12px 40px rgba(255,106,26,0.4);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 18px 50px rgba(255,106,26,0.5); text-decoration: none; }
+    .hero-cta svg { width: 20px; height: 20px; fill: #0a1320; }
+
+    /* ── STATS ── */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 0 20px 80px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 36px;
+      text-align: center;
+      min-width: 140px;
+    }
+    .stat-value { font-size: 36px; font-weight: 900; color: var(--text); }
+    .stat-label { font-size: 12px; font-weight: 700; letter-spacing: 0.8px; color: var(--faint); text-transform: uppercase; margin-top: 4px; }
+
+    /* ── FEATURES ── */
+    .section { padding: 80px 20px; max-width: 1100px; margin: 0 auto; }
+    .section-title {
+      font-size: 13px; font-weight: 900; letter-spacing: 1.5px; color: var(--orange);
+      text-transform: uppercase; text-align: center; margin-bottom: 14px;
+    }
+    .section-heading {
+      font-size: clamp(30px, 5vw, 48px); font-weight: 900; text-align: center;
+      margin-bottom: 56px; line-height: 1.1;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .feature-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; margin-bottom: 16px;
+    }
+    .feature-card h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+    .feature-card p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+
+    /* ── PROGRAMS ── */
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+    .program-pill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+    .program-pill .dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      margin: 0 auto 12px; 
+    }
+    .program-pill h4 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+    .program-pill p { font-size: 12px; color: var(--faint); }
+
+    /* ── DIVIDER ── */
+    hr { border: none; border-top: 1px solid var(--line); margin: 0; }
+
+    /* ── LEGAL ── */
+    .legal-section { padding: 80px 20px; max-width: 780px; margin: 0 auto; }
+    .legal-section h2 {
+      font-size: 32px; font-weight: 900; margin-bottom: 8px;
+    }
+    .legal-section .updated {
+      font-size: 13px; color: var(--faint); margin-bottom: 36px;
+    }
+    .legal-section h3 {
+      font-size: 18px; font-weight: 800; margin: 32px 0 10px;
+      color: var(--orange);
+    }
+    .legal-section p, .legal-section li {
+      font-size: 15px; color: var(--muted); line-height: 1.8;
+    }
+    .legal-section ul { padding-left: 20px; margin-top: 8px; }
+    .legal-section li { margin-bottom: 6px; }
+
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .contact-box span { font-size: 28px; }
+    .contact-box div h4 { font-size: 16px; font-weight: 800; margin-bottom: 2px; }
+    .contact-box div p { font-size: 14px; color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 40px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: gap;
+      gap: 16px;
+    }
+    .footer-logo { font-size: 16px; font-weight: 900; }
+    .footer-logo span { color: var(--orange); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 14px; color: var(--faint); }
+    .footer-links a:hover { color: var(--text); text-decoration: none; }
+    .footer-copy { font-size: 13px; color: var(--faint); }
+
+    @media (max-width: 600px) {
+      nav { padding: 16px 20px; }
+      .nav-links { gap: 16px; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="appstore.png" alt="Zest Training" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" />
+    <span>ZEST</span> TRAINING
+  </div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#programs">Programs</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#terms">Terms</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="appstore.png" alt="Zest Training Logo" style="width:120px;height:120px;border-radius:26px;object-fit:cover;margin-bottom:28px;box-shadow:0 16px 48px rgba(255,106,26,0.35);" />
+  <br/>
+  <div class="hero-badge">Available on iOS</div>
+  <h1>Train Every<br /><span>Muscle Group</span><br />With Intent.</h1>
+  <p>Six science-based programs, 23 target muscles, full exercise guides and progress tracking. Built for serious training.</p>
+  <a href="#" class="hero-cta">
+    <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+    Download on the App Store
+  </a>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-value">9</div><div class="stat-label">Programs</div></div>
+  <div class="stat"><div class="stat-value">23</div><div class="stat-label">Muscles</div></div>
+  <div class="stat"><div class="stat-value">30+</div><div class="stat-label">Exercises</div></div>
+  <div class="stat"><div class="stat-value">Free</div><div class="stat-label">To Download</div></div>
+</div>
+
+<hr />
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-title">Built Different</div>
+  <h2 class="section-heading">Everything You Need<br />To Train Smarter</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(255,106,26,0.12)">🏋️</div>
+      <h3>9 Training Programs</h3>
+      <p>Chest, Back, Shoulders, Legs, Arms, Core, Full Body, Cardio and Mobility — every muscle group covered.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(155,211,43,0.12)">📖</div>
+      <h3>Exercise Guides</h3>
+      <p>Every exercise comes with step-by-step instructions, pro tips, common mistakes and an anatomy diagram.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(43,179,240,0.12)">📊</div>
+      <h3>Progress Tracking</h3>
+      <p>Log every workout. Track your streak, total sets, weekly volume and personal records automatically.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(107,114,240,0.12)">🏆</div>
+      <h3>Personal Records</h3>
+      <p>Get notified instantly when you beat your best. Every PR is saved and tracked per exercise.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(255,77,125,0.12)">⚖️</div>
+      <h3>Weight Tracker</h3>
+      <p>Log weight per set in kg or lb. Quick +1 / +5 buttons and a full wheel picker for precision logging.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(21,199,184,0.12)">📤</div>
+      <h3>Share Workouts</h3>
+      <p>Generate a branded completion card after every workout and share it to Instagram, WhatsApp or anywhere.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(255,106,26,0.12)">🫀</div>
+      <h3>Body Measurements</h3>
+      <p>Log your weight, chest, waist and arms over time. See trends and celebrate your transformation.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(155,211,43,0.12)">🎖️</div>
+      <h3>Badges & Streaks</h3>
+      <p>Earn 7 badges from First Rep to Elite. Maintain your streak and watch your consistency compound.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(21,199,184,0.12)">🔒</div>
+      <h3>100% Private</h3>
+      <p>All your data stays on your device. No accounts, no tracking, no ads. Your health data is yours alone.</p>
+    </div>
+  </div>
+</section>
+
+<hr />
+
+<!-- PROGRAMS -->
+<section class="section" id="programs">
+  <div class="section-title">The Programs</div>
+  <h2 class="section-heading">Train Every Muscle Group</h2>
+  <div class="programs-grid">
+    <div class="program-pill"><div class="dot" style="background:#FF6A1A"></div><h4>Chest</h4><p>Push Power</p></div>
+    <div class="program-pill"><div class="dot" style="background:#9BD32B"></div><h4>Back</h4><p>Pull Width</p></div>
+    <div class="program-pill"><div class="dot" style="background:#2BB3F0"></div><h4>Shoulders</h4><p>Round Caps</p></div>
+    <div class="program-pill"><div class="dot" style="background:#6B72F0"></div><h4>Legs</h4><p>Raw Strength</p></div>
+    <div class="program-pill"><div class="dot" style="background:#FF4D7D"></div><h4>Arms</h4><p>Curls & Extensions</p></div>
+    <div class="program-pill"><div class="dot" style="background:#15C7B8"></div><h4>Core</h4><p>Brace & Rotate</p></div>
+    <div class="program-pill"><div class="dot" style="background:#FF6A1A"></div><h4>Full Body</h4><p>Total Power</p></div>
+    <div class="program-pill"><div class="dot" style="background:#FF4D7D"></div><h4>Cardio</h4><p>Burn & Boost</p></div>
+    <div class="program-pill"><div class="dot" style="background:#15C7B8"></div><h4>Mobility</h4><p>Move Better</p></div>
+  </div>
+</section>
+
+<hr />
+
+<!-- PRIVACY POLICY -->
+<section class="legal-section" id="privacy">
+  <h2>Privacy Policy</h2>
+  <p class="updated">Last updated: June 2026</p>
+
+  <h3>Our Commitment</h3>
+  <p>Zest Training is built on the principle that your health and fitness data is personal. We do not collect, store, transmit or sell any personal data. Everything stays on your device.</p>
+
+  <h3>Data We Do Not Collect</h3>
+  <ul>
+    <li>Personal identifiers (name, email, phone number)</li>
+    <li>Health or fitness data sent to any server</li>
+    <li>Location data</li>
+    <li>Device identifiers or advertising IDs</li>
+    <li>Usage analytics or behavioural tracking</li>
+    <li>Payment information</li>
+  </ul>
+
+  <h3>Data Stored Locally on Your Device</h3>
+  <p>Zest Training stores the following data locally using iOS standard storage (UserDefaults). This data never leaves your device:</p>
+  <ul>
+    <li>Your name and fitness level (entered during onboarding)</li>
+    <li>Workout history and completed sessions</li>
+    <li>Personal records per exercise</li>
+    <li>Body weight and measurement entries</li>
+    <li>App preferences (dark mode, accent colour, units)</li>
+  </ul>
+
+  <h3>Third-Party Services</h3>
+  <p>Zest Training does not integrate any third-party analytics, advertising, or tracking SDKs. The only external service accessed is YouTube, and only when you explicitly tap "Watch on YouTube" — which opens your browser. No data is sent to YouTube by the app itself.</p>
+
+  <h3>Children's Privacy</h3>
+  <p>Zest Training does not knowingly collect any data from children under the age of 13. As no data is collected from any user, this policy applies universally.</p>
+
+  <h3>Changes to This Policy</h3>
+  <p>If we update this privacy policy, we will update the "Last updated" date above. Continued use of the app after changes constitutes acceptance of the revised policy.</p>
+
+  <h3>Contact</h3>
+  <p>Questions about this privacy policy?</p>
+  <div class="contact-box">
+    <span>✉️</span>
+    <div>
+      <h4>Privacy enquiries</h4>
+      <p><a href="mailto:support@chmays.app">support@chmays.app</a></p>
+    </div>
+  </div>
+</section>
+
+<hr />
+
+<!-- TERMS OF USE -->
+<section class="legal-section" id="terms">
+  <h2>Terms of Use</h2>
+  <p class="updated">Last updated: June 2026</p>
+
+  <h3>1. Acceptance of Terms</h3>
+  <p>By downloading or using Zest Training ("the App"), you agree to be bound by these Terms of Use. If you do not agree, please do not use the App.</p>
+
+  <h3>2. Medical Disclaimer</h3>
+  <p>Zest Training is a fitness guidance app and is not a medical service. It does not provide medical advice, diagnosis or treatment. Always consult a qualified physician or healthcare professional before beginning any exercise programme, particularly if you have a pre-existing medical condition, injury, or are pregnant.</p>
+
+  <h3>3. User Responsibility</h3>
+  <p>You are solely responsible for:</p>
+  <ul>
+    <li>The safety and appropriateness of any workout you perform using this App</li>
+    <li>Using correct form and appropriate weights for your fitness level</li>
+    <li>Stopping exercise if you experience pain, dizziness or discomfort</li>
+    <li>Ensuring the exercise environment is safe</li>
+  </ul>
+
+  <h3>4. No Warranty</h3>
+  <p>Zest Training is provided "as is" without warranty of any kind, express or implied. We do not warrant that the App will be uninterrupted, error-free, or that any defects will be corrected. We are not liable for any injury, loss, or damage arising directly or indirectly from use of the App.</p>
+
+  <h3>5. Intellectual Property</h3>
+  <p>All content within Zest Training — including program descriptions, exercise instructions, anatomy illustrations, and the Zest Training name and logo — is owned by Zest Training and protected by applicable intellectual property laws. You may not reproduce, distribute, or create derivative works without express written permission.</p>
+
+  <h3>6. Acceptable Use</h3>
+  <p>You agree not to:</p>
+  <ul>
+    <li>Reverse engineer, decompile or disassemble the App</li>
+    <li>Use the App for any unlawful purpose</li>
+    <li>Attempt to gain unauthorised access to any part of the App</li>
+  </ul>
+
+  <h3>7. Updates to Terms</h3>
+  <p>We reserve the right to update these Terms at any time. Continued use of the App after changes are posted constitutes your acceptance of the revised Terms.</p>
+
+  <h3>8. Governing Law</h3>
+  <p>These Terms are governed by and construed in accordance with applicable law. Any disputes shall be subject to the exclusive jurisdiction of the relevant courts.</p>
+
+  <h3>Contact</h3>
+  <div class="contact-box">
+    <span>✉️</span>
+    <div>
+      <h4>Legal enquiries</h4>
+      <p><a href="mailto:support@chmays.app">support@chmays.app</a></p>
+    </div>
+  </div>
+</section>
+
+<hr />
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo" style="display:flex;align-items:center;gap:10px;"><img src="appstore.png" alt="" style="width:28px;height:28px;border-radius:6px;" /><span>ZEST</span> TRAINING</div>
+  <div class="footer-links">
+    <a href="#privacy">Privacy Policy</a>
+    <a href="#terms">Terms of Use</a>
+    <a href="mailto:support@chmays.app">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Zest Training. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
