@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zest Training – Train Every Muscle Group</title>
+  <title>Zest Training – Strength Training, Progress Charts &amp; Custom Workouts</title>
+  <meta name="description" content="Zest Training for iPhone: 21 strength programs, exercise guides, weight logging, progress charts, custom workouts, Apple Health, lock screen rest timer and more. No account, no ads." />
+  <meta property="og:title" content="Zest Training – Train Every Muscle Group" />
+  <meta property="og:description" content="21 programs, exercise guides, progress charts, custom workouts and a lock screen rest timer. Built for people who train with purpose." />
+  <meta property="og:image" content="appstore.png" />
+  <meta property="og:type" content="website" />
+  <meta name="apple-itunes-app" content="app-id=6776747724" />
+  <link rel="icon" href="appstore.png" />
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
@@ -80,8 +87,29 @@
     .footer-links a:hover { color: var(--text); text-decoration: none; }
     .footer-copy { font-size: 13px; color: var(--faint); }
 
+
+    .new-tag { display: inline-block; font-size: 10px; font-weight: 900; letter-spacing: 1px; color: #0a1320; background: var(--green); padding: 2px 8px; border-radius: 100px; margin-left: 8px; vertical-align: middle; }
+    .pro-tag { display: inline-block; font-size: 10px; font-weight: 900; letter-spacing: 1px; color: #0a1320; background: var(--orange); padding: 2px 8px; border-radius: 100px; margin-left: 8px; vertical-align: middle; }
+
+    .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; max-width: 900px; margin: 0 auto; }
+    .plan-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px 28px; }
+    .plan-card.pro { border: 2px solid var(--orange); background: linear-gradient(180deg, rgba(255,106,26,0.10) 0%, var(--surface) 60%); }
+    .plan-card h3 { font-size: 24px; font-weight: 900; margin-bottom: 6px; }
+    .plan-card .plan-sub { font-size: 14px; color: var(--faint); margin-bottom: 22px; font-weight: 600; }
+    .plan-card ul { list-style: none; }
+    .plan-card li { font-size: 15px; color: var(--muted); padding: 7px 0 7px 28px; position: relative; border-bottom: 1px solid var(--line); }
+    .plan-card li:last-child { border-bottom: none; }
+    .plan-card li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 900; }
+    .plan-card.pro li::before { color: var(--orange); }
+    .plan-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .plan-option { background: rgba(255,255,255,0.05); border: 1px solid var(--line); border-radius: 100px; padding: 6px 14px; font-size: 13px; font-weight: 800; color: var(--text); }
+    .plans-note { text-align: center; font-size: 14px; color: var(--faint); max-width: 640px; margin: 28px auto 0; line-height: 1.7; }
+    .supporter-box { max-width: 900px; margin: 16px auto 0; background: rgba(155,211,43,0.08); border: 1px solid rgba(155,211,43,0.3); border-radius: var(--radius); padding: 20px 24px; font-size: 15px; color: var(--muted); text-align: center; }
+    .supporter-box strong { color: var(--green); }
+
     @media (max-width: 600px) {
-      nav { padding: 16px 20px; } .nav-links { gap: 16px; }
+      nav { padding: 12px 16px; flex-wrap: wrap; justify-content: center; gap: 8px; } .nav-logo { font-size: 16px; } .nav-links { gap: 20px; width: 100%; justify-content: center; } .nav-links a { font-size: 14px; }
+      .hero { padding: 60px 20px 60px; } .hero-cta { font-size: 15px; padding: 16px 26px; letter-spacing: 0.5px; }
       footer { flex-direction: column; text-align: center; }
     }
   </style>
@@ -95,7 +123,7 @@
   </div>
   <div class="nav-links">
     <a href="#features">Features</a>
-    <a href="#programs">Programs</a>
+    <a href="#pro">Pro</a>
     <a href="#privacy">Privacy</a>
     <a href="#terms">Terms</a>
   </div>
@@ -104,22 +132,22 @@
 <!-- HERO -->
 <section class="hero">
   <img src="appstore.png" alt="Zest Training Logo" style="width:120px;height:120px;border-radius:26px;object-fit:cover;margin-bottom:28px;box-shadow:0 16px 48px rgba(255,106,26,0.35);" /><br/>
-  <div class="hero-badge">Available on iOS</div>
+  <div class="hero-badge">Available on iPhone</div>
   <h1>Train Every<br /><span>Muscle Group</span><br />With Intent.</h1>
-  <p>16 programs, 60+ exercises with full guides, 1RM calculator, nutrition planner, progress tracking and more.</p>
-  <a href="#" class="hero-cta">
+  <p>21 programs, 65+ exercises with full guides, weight logging, progress charts, custom workouts and a lock screen rest timer.</p>
+  <a href="https://apps.apple.com/app/zest-training/id6776747724" class="hero-cta" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
     Download on the App Store
   </a>
-  <div><span class="price-badge">One-time purchase · <strong>$9.99</strong> · No subscription</span></div>
+  <div><span class="price-badge">No account · No ads · <strong>Zest Pro</strong> unlocks everything</span></div>
 </section>
 
 <!-- STATS -->
 <div class="stats">
-  <div class="stat"><div class="stat-value">16</div><div class="stat-label">Programs</div></div>
-  <div class="stat"><div class="stat-value">60+</div><div class="stat-label">Exercises</div></div>
-  <div class="stat"><div class="stat-value">1RM</div><div class="stat-label">Calculator</div></div>
-  <div class="stat"><div class="stat-value">$9.99</div><div class="stat-label">One Time</div></div>
+  <div class="stat"><div class="stat-value">21</div><div class="stat-label">Programs</div></div>
+  <div class="stat"><div class="stat-value">65+</div><div class="stat-label">Exercises</div></div>
+  <div class="stat"><div class="stat-value">📈</div><div class="stat-label">Progress Charts</div></div>
+  <div class="stat"><div class="stat-value">❤️</div><div class="stat-label">Apple Health</div></div>
 </div>
 
 <hr />
@@ -131,63 +159,93 @@
   <div class="features-grid">
     <div class="feature-card">
       <div class="feature-icon" style="background:rgba(255,106,26,0.12)">🏋️</div>
-      <h3>16 Training Programs</h3>
-      <p>Chest, Back, Shoulders, Legs, Arms, Core, Full Body, Cardio, Mobility, Push Pull Legs, Upper Lower, Powerlifting, Dumbbell, Glutes, Stretch & Warm Up, Home Workout.</p>
+      <h3>21 Training Programs</h3>
+      <p>Chest, Back, Shoulders, Legs, Arms, Core, Full Body, Cardio, Mobility, Push Pull Legs, Upper Lower, Powerlifting, Dumbbell, Glutes, Stretch &amp; Warm Up, Home Workout, HIIT, Abs, Kettlebell, Calisthenics and Beginner.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(155,211,43,0.12)">📈</div>
+      <h3>Progress Charts<span class="new-tag">NEW</span></h3>
+      <p>See your strength grow on every exercise. Bench Press 40 kg → 60 kg in 3 months — with your best lift and recent sets.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(43,179,240,0.12)">✏️</div>
+      <h3>Custom Workouts<span class="new-tag">NEW</span></h3>
+      <p>Build your own routine. Pick the exercises, set the order and choose your rest time. Start it with one tap.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(155,211,43,0.12)">💡</div>
+      <h3>Next-Weight Tips<span class="new-tag">NEW</span></h3>
+      <p>Zest Training remembers what you lifted last time and suggests your next step up, so you always know what to load.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(107,114,240,0.12)">📅</div>
+      <h3>Workout Calendar<span class="new-tag">NEW</span></h3>
+      <p>Every training day, month by month. Tap any day to see what you trained and keep the chain going.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(255,106,26,0.12)">🔒</div>
+      <h3>Lock Screen Rest Timer<span class="new-tag">NEW</span></h3>
+      <p>Your rest countdown on the lock screen and in the Dynamic Island, with an alert when it's time for your next set.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(21,199,184,0.12)">📱</div>
+      <h3>Home Screen Widget<span class="new-tag">NEW</span></h3>
+      <p>Your streak and weekly goal at a glance, right on your home screen.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(255,77,125,0.12)">❤️</div>
+      <h3>Apple Health<span class="new-tag">NEW</span></h3>
+      <p>Save your workouts and body weight to Apple Health, so all your fitness data is in one place.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(255,77,125,0.12)">⚖️</div>
+      <h3>Log Every Set</h3>
+      <p>Log weight and reps for every exercise in kg or lb. Your last weight is filled in for you next time.</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon" style="background:rgba(155,211,43,0.12)">📖</div>
-      <h3>60+ Exercise Guides</h3>
-      <p>Every exercise has step-by-step instructions, pro tips, common mistakes and an illustration showing exactly which muscles are working.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon" style="background:rgba(255,106,26,0.12)">🏆</div>
-      <h3>1 Rep Max Calculator</h3>
-      <p>Enter any weight and rep count — get your estimated 1RM instantly plus a full percentage table from 60% to 100%. Saved between sessions.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon" style="background:rgba(43,179,240,0.12)">🥗</div>
-      <h3>Nutrition Planner</h3>
-      <p>Set your goal — Build Muscle, Lose Fat or Maintain. Get exact daily targets for calories, protein, carbs and fat based on your bodyweight.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon" style="background:rgba(43,179,240,0.12)">📊</div>
-      <h3>Progress Tracking</h3>
-      <p>Log every workout. Track your streak, total sets, weekly volume and personal records automatically. Log body measurements over time.</p>
+      <h3>Exercise Guides</h3>
+      <p>Step-by-step instructions, pro tips, common mistakes and an illustration showing exactly which muscles are working.</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon" style="background:rgba(107,114,240,0.12)">🏆</div>
       <h3>Personal Records</h3>
-      <p>Get notified instantly when you beat your best. Every PR is saved and tracked per exercise automatically.</p>
+      <p>Every time you lift heavier, your new personal best is saved and shown instantly — per exercise.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon" style="background:rgba(21,199,184,0.12)">⏱️</div>
-      <h3>Custom Rest Timer</h3>
-      <p>Set a different rest timer for each program. Chest needs 2 minutes, arms need 45 seconds — customise it your way.</p>
+      <div class="feature-icon" style="background:rgba(255,106,26,0.12)">🧮</div>
+      <h3>1 Rep Max Calculator</h3>
+      <p>Enter any weight and rep count — get your estimated 1RM instantly plus a full percentage table from 60% to 100%.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(43,179,240,0.12)">🥗</div>
+      <h3>Nutrition Planner</h3>
+      <p>Build Muscle, Lose Fat or Maintain. Daily targets for calories, protein, carbs and fat, plus meal timing and hydration.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(43,179,240,0.12)">📊</div>
+      <h3>Progress Tracking</h3>
+      <p>Total sessions, weekly volume, streak and full workout history. Log bodyweight, chest, waist and arms over time.</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon" style="background:rgba(43,179,240,0.12)">📝</div>
       <h3>Workout Notes</h3>
-      <p>Add notes to any workout session. Track how you felt, what worked, what to improve next time. All saved automatically.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon" style="background:rgba(255,77,125,0.12)">⚖️</div>
-      <h3>Weight Per Set</h3>
-      <p>Log the weight you lift per set in kg or lb. Quick +1 and +5 buttons for fast adjustments plus a full wheel picker.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon" style="background:rgba(255,106,26,0.12)">🫀</div>
-      <h3>Body Measurements</h3>
-      <p>Log your weight, chest, waist and arms over time. See trends and celebrate your transformation.</p>
+      <p>Add notes to any session. Track how you felt, what worked and what to improve next time.</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon" style="background:rgba(155,211,43,0.12)">🎖️</div>
-      <h3>Badges & Streaks</h3>
-      <p>Earn 7 badges from First Rep to Elite. Maintain your streak and watch your consistency compound into results.</p>
+      <h3>Badges &amp; Streaks</h3>
+      <p>Earn 7 badges from First Rep to Elite and watch your consistency turn into results.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon" style="background:rgba(21,199,184,0.12)">🔒</div>
-      <h3>100% Private</h3>
-      <p>No account required. No tracking. No ads. All your data stays on your device only and is never shared or sold.</p>
+      <div class="feature-icon" style="background:rgba(107,114,240,0.12)">🤝</div>
+      <h3>Coach Your Clients</h3>
+      <p>For personal trainers: add clients, assign programs and track their sessions. Coach Pro is a separate one-time purchase.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(21,199,184,0.12)">🛡️</div>
+      <h3>Private by Design</h3>
+      <p>No account. No ads. No tracking. Your data stays on your device and your own private iCloud — we never see it.</p>
     </div>
   </div>
 </section>
@@ -197,16 +255,16 @@
 <!-- PROGRAMS -->
 <section class="section" id="programs">
   <div class="section-title">The Programs</div>
-  <h2 class="section-heading">Train Every Muscle Group</h2>
+  <h2 class="section-heading">21 Programs. Every Goal.</h2>
   <div class="programs-grid">
     <div class="program-pill"><div class="dot" style="background:#FF6A1A"></div><h4>Chest</h4><p>Push Power</p></div>
     <div class="program-pill"><div class="dot" style="background:#9BD32B"></div><h4>Back</h4><p>Pull Width</p></div>
     <div class="program-pill"><div class="dot" style="background:#2BB3F0"></div><h4>Shoulders</h4><p>Round Caps</p></div>
     <div class="program-pill"><div class="dot" style="background:#6B72F0"></div><h4>Legs</h4><p>Raw Strength</p></div>
-    <div class="program-pill"><div class="dot" style="background:#FF4D7D"></div><h4>Arms</h4><p>Curls & Extensions</p></div>
-    <div class="program-pill"><div class="dot" style="background:#15C7B8"></div><h4>Core</h4><p>Brace & Rotate</p></div>
+    <div class="program-pill"><div class="dot" style="background:#FF4D7D"></div><h4>Arms</h4><p>Curls &amp; Extensions</p></div>
+    <div class="program-pill"><div class="dot" style="background:#15C7B8"></div><h4>Core</h4><p>Brace &amp; Rotate</p></div>
     <div class="program-pill"><div class="dot" style="background:#FF6A1A"></div><h4>Full Body</h4><p>Total Power</p></div>
-    <div class="program-pill"><div class="dot" style="background:#FF4D7D"></div><h4>Cardio</h4><p>Burn & Boost</p></div>
+    <div class="program-pill"><div class="dot" style="background:#FF4D7D"></div><h4>Cardio</h4><p>Burn &amp; Boost</p></div>
     <div class="program-pill"><div class="dot" style="background:#15C7B8"></div><h4>Mobility</h4><p>Move Better</p></div>
     <div class="program-pill"><div class="dot" style="background:#6B72F0"></div><h4>Push Pull Legs</h4><p>PPL Split</p></div>
     <div class="program-pill"><div class="dot" style="background:#FF4D7D"></div><h4>Upper Lower</h4><p>4-Day Split</p></div>
@@ -215,7 +273,58 @@
     <div class="program-pill"><div class="dot" style="background:#FF4D7D"></div><h4>Glutes</h4><p>Posterior Power</p></div>
     <div class="program-pill"><div class="dot" style="background:#15C7B8"></div><h4>Stretch</h4><p>Daily Recovery</p></div>
     <div class="program-pill"><div class="dot" style="background:#9BD32B"></div><h4>Home Workout</h4><p>No Equipment</p></div>
+    <div class="program-pill"><div class="dot" style="background:#FF4D7D"></div><h4>HIIT</h4><p>Burn Fast</p></div>
+    <div class="program-pill"><div class="dot" style="background:#FF6A1A"></div><h4>Abs</h4><p>Core Shred</p></div>
+    <div class="program-pill"><div class="dot" style="background:#6B72F0"></div><h4>Kettlebell</h4><p>Bell Power</p></div>
+    <div class="program-pill"><div class="dot" style="background:#15C7B8"></div><h4>Calisthenics</h4><p>Bodyweight Skills</p></div>
+    <div class="program-pill"><div class="dot" style="background:#9BD32B"></div><h4>Beginner</h4><p>Start Here</p></div>
   </div>
+</section>
+
+<hr />
+
+<!-- ZEST PRO -->
+<section class="section" id="pro">
+  <div class="section-title">Zest Pro</div>
+  <h2 class="section-heading">Start Training.<br />Unlock Everything.</h2>
+  <div class="plans-grid">
+    <div class="plan-card">
+      <h3>Included</h3>
+      <div class="plan-sub">Everything you need to start</div>
+      <ul>
+        <li>Chest, Back and Full Body programs</li>
+        <li>Full workout screen with weight logging</li>
+        <li>Rest timer with alerts</li>
+        <li>Exercise guides</li>
+        <li>Personal records</li>
+        <li>Streak and badges</li>
+        <li>Last 7 days of history</li>
+      </ul>
+    </div>
+    <div class="plan-card pro">
+      <h3>Zest Pro <span class="pro-tag">PRO</span></h3>
+      <div class="plan-sub">Every feature, every program</div>
+      <ul>
+        <li>All 21 programs</li>
+        <li>Progress charts</li>
+        <li>Custom workouts</li>
+        <li>Next-weight tips</li>
+        <li>Workout calendar and full history</li>
+        <li>Apple Health</li>
+        <li>Lock screen rest timer and widget</li>
+        <li>Nutrition planner, tools and body log</li>
+      </ul>
+      <div class="plan-options">
+        <span class="plan-option">Monthly</span>
+        <span class="plan-option">Yearly</span>
+        <span class="plan-option">Lifetime</span>
+      </div>
+    </div>
+  </div>
+  <div class="supporter-box">
+    <strong>Bought Zest Training when it was a paid app?</strong> Zest Pro is yours for free, forever — it unlocks automatically. Thank you for your support!
+  </div>
+  <p class="plans-note">Prices are shown in the app in your local currency. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period, and can be managed or cancelled anytime in your App Store account settings. Lifetime is a one-time purchase. Coach Pro, for personal trainers, is a separate one-time purchase.</p>
 </section>
 
 <hr />
@@ -223,41 +332,59 @@
 <!-- PRIVACY POLICY -->
 <section class="legal-section" id="privacy">
   <h2>Privacy Policy</h2>
-  <p class="updated">Last updated: June 2026</p>
+  <p class="updated">Last updated: December 2026</p>
+
+  <p>This policy explains how Zest Training ("the App"), made by chmays.app, handles your data. In short: we do not collect any personal data, and we cannot see your data.</p>
 
   <h3>Our Commitment</h3>
-  <p>Zest Training is built on the principle that your health and fitness data is personal. We do not collect, store, transmit or sell any personal data. Everything stays on your device.</p>
+  <p>Your health and fitness data is personal. Zest Training has no user accounts, no analytics, no ads and no tracking. We do not run any servers that receive your data, and we never sell or share it.</p>
 
   <h3>Data We Do Not Collect</h3>
   <ul>
-    <li>Personal identifiers (name, email, phone number)</li>
-    <li>Health or fitness data sent to any server</li>
+    <li>Personal identifiers sent to us (name, email, phone number)</li>
+    <li>Health or fitness data sent to our servers</li>
     <li>Location data</li>
     <li>Device identifiers or advertising IDs</li>
     <li>Usage analytics or behavioural tracking</li>
     <li>Payment information</li>
   </ul>
 
-  <h3>Data Stored Locally on Your Device</h3>
-  <p>Zest Training stores the following data locally using iOS standard storage (UserDefaults). This data never leaves your device:</p>
+  <h3>Data Stored on Your Device</h3>
+  <p>The App stores the following on your device:</p>
   <ul>
     <li>Your name and fitness level (entered during onboarding)</li>
-    <li>Workout history and completed sessions</li>
-    <li>Personal records per exercise</li>
+    <li>Workout history, sets, reps and weights</li>
+    <li>Personal records and badges</li>
     <li>Body weight and measurement entries</li>
-    <li>1RM calculator values</li>
-    <li>Workout notes</li>
-    <li>App preferences (dark mode, accent colour, units, rest timers)</li>
+    <li>Custom workouts</li>
+    <li>Workout notes and 1RM calculator values</li>
+    <li>App preferences (dark mode, accent colour, units, rest timers, reminders)</li>
+    <li>Coach Pro client profiles you enter (name, photo, age, height, weight, goals and notes) and their sessions</li>
   </ul>
 
+  <h3>iCloud Sync</h3>
+  <p>If you are signed in to iCloud, the data above is also synced to your own private iCloud account using Apple's CloudKit, so it appears on your other devices. This data is stored by Apple under your Apple ID and protected by Apple's privacy policy. We cannot see or access it. You can turn off iCloud for Zest Training at any time in iOS Settings → [your name] → iCloud.</p>
+
+  <h3>Apple Health</h3>
+  <p>If you turn on Apple Health in the App's settings (Zest Pro), the App saves your finished workouts and body weight entries to the Health app on your device. The App never reads any data from Apple Health. Health data is never sent to us or to any third party, and is never used for advertising. You can turn this off at any time in the App, or in the Health app → Sharing → Apps.</p>
+
+  <h3>Notifications and Widgets</h3>
+  <p>Workout reminders, rest timer alerts, the lock screen rest timer (Live Activity) and the home screen widget all run on your device. No data is sent to us.</p>
+
+  <h3>Purchases</h3>
+  <p>Zest Pro and Coach Pro are sold through Apple's App Store. Apple handles all payments. We never receive your payment details. The App only checks with Apple whether you have an active purchase.</p>
+
   <h3>Third-Party Services</h3>
-  <p>Zest Training does not integrate any third-party analytics, advertising, or tracking SDKs. No data is sent to any external service by the app.</p>
+  <p>The App does not use any third-party analytics, advertising or tracking SDKs. The only external services used are Apple's own: iCloud, Apple Health and the App Store.</p>
+
+  <h3>Deleting Your Data</h3>
+  <p>You can delete all your data at any time in the App: Settings → Your Data → Delete All My Data. This removes everything from your device and your iCloud. Data already saved to Apple Health stays there and can be deleted in the Health app. Deleting the App also removes all data stored on your device.</p>
 
   <h3>Children's Privacy</h3>
-  <p>Zest Training does not knowingly collect any data from children under the age of 13. As no data is collected from any user, this policy applies universally.</p>
+  <p>Zest Training does not knowingly collect any data from children under the age of 13. As no personal data is collected from any user, this policy applies to everyone.</p>
 
   <h3>Changes to This Policy</h3>
-  <p>If we update this privacy policy, we will update the "Last updated" date above. Continued use of the app after changes constitutes acceptance of the revised policy.</p>
+  <p>If we update this privacy policy, we will change the "Last updated" date above. Continued use of the App after changes means you accept the updated policy.</p>
 
   <h3>Contact</h3>
   <div class="contact-box">
@@ -271,49 +398,61 @@
 <!-- TERMS OF USE -->
 <section class="legal-section" id="terms">
   <h2>Terms of Use</h2>
-  <p class="updated">Last updated: June 2026</p>
+  <p class="updated">Last updated: December 2026</p>
 
   <h3>1. Acceptance of Terms</h3>
-  <p>By downloading or using Zest Training ("the App"), you agree to be bound by these Terms of Use. If you do not agree, please do not use the App.</p>
+  <p>By downloading or using Zest Training ("the App"), made by chmays.app, you agree to these Terms of Use and to Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Standard Licensed Application End User License Agreement (EULA)</a>. If you do not agree, please do not use the App.</p>
 
   <h3>2. Medical Disclaimer</h3>
-  <p>Zest Training is a fitness guidance app and is not a medical service. Always consult a qualified physician or healthcare professional before beginning any exercise programme, particularly if you have a pre-existing medical condition, injury, or are pregnant.</p>
+  <p>Zest Training is a fitness guidance app and is not a medical service. Next-weight tips, nutrition targets and 1RM estimates are general guidance only. Always consult a qualified physician or healthcare professional before beginning any exercise or nutrition programme, particularly if you have a pre-existing medical condition, injury, or are pregnant.</p>
 
   <h3>3. User Responsibility</h3>
+  <p>You are responsible for:</p>
   <ul>
-    <li>The safety and appropriateness of any workout you perform using this App</li>
+    <li>The safety and appropriateness of any workout you perform using the App</li>
     <li>Using correct form and appropriate weights for your fitness level</li>
     <li>Stopping exercise if you experience pain, dizziness or discomfort</li>
     <li>Ensuring the exercise environment is safe</li>
   </ul>
 
-  <h3>4. No Warranty</h3>
-  <p>Zest Training is provided "as is" without warranty of any kind. We are not liable for any injury, loss, or damage arising directly or indirectly from use of the App.</p>
+  <h3>4. Zest Pro Subscriptions and Purchases</h3>
+  <ul>
+    <li>Zest Pro is offered as a monthly or yearly auto-renewable subscription, or as a one-time lifetime purchase. Prices are shown in the App before you buy.</li>
+    <li>Payment is charged to your Apple ID at confirmation of purchase.</li>
+    <li>Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the end of the current period.</li>
+    <li>You can manage or cancel your subscription anytime in your App Store account settings. Cancelling stops future renewals; you keep Pro until the end of the period you paid for.</li>
+    <li>If a free trial is offered, any unused part of it ends when you buy a subscription.</li>
+    <li>Refunds are handled by Apple under Apple's refund policy. You can request one at <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</li>
+    <li>Customers who bought Zest Training when it was a paid app receive Zest Pro at no extra cost.</li>
+    <li>Coach Pro is a separate one-time purchase for personal trainers.</li>
+    <li>Use "Restore Purchases" in the App to restore your purchases on a new device.</li>
+  </ul>
 
-  <h3>5. Intellectual Property</h3>
-  <p>All content within Zest Training — including program descriptions, exercise instructions, illustrations and the Zest Training name and logo — is owned by Zest Training and protected by applicable intellectual property laws.</p>
+  <h3>5. No Warranty</h3>
+  <p>Zest Training is provided "as is" without warranty of any kind. To the fullest extent allowed by law, we are not liable for any injury, loss, or damage arising directly or indirectly from use of the App.</p>
 
-  <h3>6. Acceptable Use</h3>
+  <h3>6. Intellectual Property</h3>
+  <p>All content within Zest Training — including program descriptions, exercise instructions, illustrations and the Zest Training name and logo — is owned by chmays.app and protected by applicable intellectual property laws.</p>
+
+  <h3>7. Acceptable Use</h3>
   <ul>
     <li>Do not reverse engineer, decompile or disassemble the App</li>
     <li>Do not use the App for any unlawful purpose</li>
     <li>Do not attempt to gain unauthorised access to any part of the App</li>
   </ul>
 
-  <h3>7. Updates to Terms</h3>
-  <p>We reserve the right to update these Terms at any time. Continued use of the App after changes are posted constitutes your acceptance of the revised Terms.</p>
+  <h3>8. Updates to Terms</h3>
+  <p>We may update these Terms at any time. Continued use of the App after changes are posted means you accept the updated Terms.</p>
 
-  <h3>8. Governing Law</h3>
-  <p>These Terms are governed by applicable law. Any disputes shall be subject to the exclusive jurisdiction of the relevant courts.</p>
+  <h3>9. Governing Law</h3>
+  <p>These Terms are governed by applicable law. Nothing in these Terms limits your rights as a consumer under the laws of your country.</p>
 
   <h3>Contact</h3>
   <div class="contact-box">
     <span>✉️</span>
-    <div><h4>Legal enquiries</h4><p><a href="mailto:support@chmays.app">support@chmays.app</a></p></div>
+    <div><h4>Support &amp; legal enquiries</h4><p><a href="mailto:support@chmays.app">support@chmays.app</a></p></div>
   </div>
 </section>
-
-<hr />
 
 <footer>
   <div class="footer-logo">
@@ -321,11 +460,12 @@
     <span>ZEST</span> TRAINING
   </div>
   <div class="footer-links">
+    <a href="https://apps.apple.com/app/zest-training/id6776747724" target="_blank" rel="noopener">App Store</a>
     <a href="#privacy">Privacy Policy</a>
     <a href="#terms">Terms of Use</a>
     <a href="mailto:support@chmays.app">Contact</a>
   </div>
-  <div class="footer-copy">© 2026 Zest Training. All rights reserved.</div>
+  <div class="footer-copy">© 2026 chmays.app. All rights reserved.</div>
 </footer>
 
 </body>
